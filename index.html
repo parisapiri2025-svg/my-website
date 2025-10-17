@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پریسا پیری - مشاور حقوقی و خدمات قضایی</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        header {
+            background: linear-gradient(rgba(30, 60, 114, 0.9), rgba(42, 82, 152, 0.9)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        header > * {
+            position: relative;
+            z-index: 1;
+        }
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 20px auto;
+            display: block;
+            border: 4px solid white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        nav {
+            background: #1e3c72;
+            padding: 15px 0;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #ffd700;
+        }
+        section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        h2 {
+            color: #1e3c72;
+            font-size: 2.2em;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #1e3c72, #ffd700);
+            margin: 10px auto;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-right: 5px solid #2a5298;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .card i {
+            font-size: 3em;
+            color: #2a5298;
+            margin-bottom: 20px;
+        }
+        .services {
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            padding: 60px 20px;
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+        .services h2 {
+            color: #1e3c72;
+        }
+        .services p {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+        .sample {
+            background: white;
+            margin: 20px 0;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 5px solid #ffd700;
+        }
+        .sample h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+        .sample pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.95em;
+            direction: ltr;
+            text-align: right;
+        }
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .testimonial::before {
+            content: '"';
+            font-size: 6em;
+            color: #ffd700;
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            font-family: serif;
+            opacity: 0.3;
+        }
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+        .testimonial cite {
+            font-weight: 500;
+            color: #2a5298;
+        }
+        form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        input, textarea, button {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Vazirmatn', sans-serif;
+            transition: border-color 0.3s;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+        button {
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+        button:hover {
+            background: linear-gradient(to right, #2a5298, #1e3c72);
+        }
+        .social {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .social a {
+            display: inline-block;
+            background: linear-gradient(to right, #0088cc, #00aaff);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            margin: 10px;
+            font-weight: 500;
+            transition: transform 0.3s;
+        }
+        .social a:hover {
+            transform: scale(1.05);
+        }
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .contact-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border-right: 4px solid #ffd700;
+        }
+        .contact-item i {
+            font-size: 2em;
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+        footer {
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+        }
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2em; }
+            header p { font-size: 1.1em; }
+            nav a { margin: 0 10px; font-size: 0.9em; }
+            section { padding: 0 10px; margin: 40px auto; }
+            .grid { grid-template-columns: 1fr; }
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .skill-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+            transition: background 0.3s;
+        }
+        .skill-item:hover {
+            background: linear-gradient(135deg, #e9ecef 0%, #f8f9fa 100%);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="https://images.pexels.com/photos/5665669/pexels-photo-5665669.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="پریسا پیری" class="profile-img">
+        <h1>پریسا پیری</h1>
+        <p>کارشناس ارشد رشته حقوق کیفری، پذیرفته شده در آزمون وکالت و قضاوت سال ۱۴۰۳، با ۷ سال سابقه کار حقوقی. آماده ارائه خدمات حرفه‌ای به شما.</p>
+    </header>
+
+    <nav>
+        <a href="#introduction">معرفی</a>
+        <a href="#skills">مهارت‌ها</a>
+        <a href="#services">خدمات</a>
+        <a href="#samples">نمونه کارها</a>
+        <a href="#testimonials">نظرات</a>
+        <a href="#contact">تماس</a>
+    </nav>
+
+    <section id="introduction">
+        <h2>معرفی کوتاه</h2>
+        <p style="text-align: center; font-size: 1.2em; max-width: 800px; margin: 0 auto;">با بیش از ۷ سال تجربه در حوزه حقوق کیفری و خدمات قضایی، من به عنوان یک مشاور حقوقی متخصص، متعهد به ارائه خدمات با کیفیت بالا هستم. از تنظیم اسناد حقوقی تا مشاوره تحصیلی برای موفقیت در آزمون‌های وکالت و قضاوت، همه چیز را برای شما آسان می‌کنم.</p>
+    </section>
+
+    <section id="skills">
+        <h2>مهارت‌های اصلی</h2>
+        <div class="skills-grid">
+            <div class="skill-item">
+                <i class="fas fa-balance-scale"></i>
+                <h3>مشاوره حقوقی تخصصی</h3>
+            </div>
+            <div class="skill-item">
+                <i class="fas fa-file-contract"></i>
+                <h3>تنظیم دادخواست، شکوائیه، لایحه و قرارداد</h3>
+            </div>
+            <div class="skill-item">
+                <i class="fas fa-users"></i>
+                <h3>مشاوره تحصیلی برای قبولی در آزمون وکالت</h3>
+            </div>
+            <div class="skill-item">
+                <i class="fas fa-digital-tachograph"></i>
+                <h3>انجام خدمات قضایی در سامانه عدل ایران</h3>
+            </div>
+            <div class="skill-item">
+                <i class="fas fa-pen"></i>
+                <h3>نوشتن مقاله حقوقی</h3>
+            </div>
+            <div class="skill-item">
+                <i class="fas fa-cogs"></i>
+                <h3>سایر توانمندی‌ها: پایتون، طراحی سایت، هوش مصنوعی</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2>خدمات اضافی</h2>
+        <p><strong>خدمات سامانه عدل ایران:</strong> انجام کامل استشهادیه الکترونیکی، سوءپیشینه، ارسال لایحه، اظهارنامه و تمام خدمات قابل ارسال توسط شخص حقیقی در سامانه.</p>
+        <p><strong>خدمات سامانه سهیم:</strong> مشاوره کامل، اخذ انحصار وراثت، تغییر نام و سن، اصلاح انحصار وراثت، و هر خدمتی که در برنامه سهیم وجود دارد.</p>
+        <p><strong>خدمات دانشجویی:</strong> انجام کامل کنفرانس، مقاله، تحقیق، پروپوزال و پایان‌نامه در رشته‌های مختلف.</p>
+        <p><strong>ثبت‌نام‌های اینترنتی:</strong> انجام کلیه ثبت‌نام‌های اینترنتی رایج از جمله ثبت‌نام آزمون‌های استخدامی و دانشگاهی (مانند سنجش و علوم پزشکی)، نوبت‌دهی پزشکی، پرداخت قبوض، ثبت‌نام و انتخاب اینترنتی خودرو، ثبت‌نام گذرنامه (زیارتی و معمولی)، استعلام خلافی خودرو و موتورسیکلت، مجوز خروج از کشور، دریافت برگه سخا، ثبت‌نام کارت هوشمند ملی، و سایر خدمات سامانه‌های کشوری.</p>
+    </section>
+
+    <section id="samples">
+        <h2>نمونه کارها</h2>
+        <div class="grid">
+            <div class="sample">
+                <h3>نمونه دادخواست حقوقی</h3>
+                <pre>دادخواست مطالبه خسارت
+خواهان: [نام]
+خوانده: [نام]
+موضوع: مطالبه خسارت ناشی از قرارداد...
+[متن کامل دادخواست با جزئیات حقوقی]</pre>
+            </div>
+            <div class="sample">
+                <h3>نمونه لایحه دفاعیه</h3>
+                <pre>لایحه دفاعیه در پرونده کیفری
+احتراماً، در خصوص اتهام وارد بر موکل...
+[استدلال‌های حقوقی و ارجاع به مواد قانونی]</pre>
+            </div>
+            <div class="sample">
+                <h3>نمونه مقاله حقوقی</h3>
+                <pre>عنوان: نقش هوش مصنوعی در حقوق کیفری
+مقدمه: در عصر دیجیتال...
+[بدنه مقاله با تحلیل و نتیجه‌گیری]</pre>
+            </div>
+            <div class="sample">
+                <h3>نمونه قرارداد تجاری</h3>
+                <pre>قرارداد همکاری تجاری
+طرفین: الف و ب
+موارد: تعهدات، مدت، جریمه...
+[شرایط کامل قرارداد]</pre>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <h2>رضایت مشتریان</h2>
+        <div class="testimonials">
+            <div class="testimonial">
+                <p>"خدمات عالی و سریع! ممنون از مشاوره حقوقی دقیق."</p>
+                <cite>- مشتری ۱</cite>
+            </div>
+            <div class="testimonial">
+                <p>"پایان‌نامه‌ام رو عالی انجام داد. توصیه می‌کنم."</p>
+                <cite>- دانشجو</cite>
+            </div>
+            <div class="testimonial">
+                <p>"ثبت‌نام‌های اینترنتی رو بدون دردسر انجام داد. حرفه‌ای!"</p>
+                <cite>- دوست</cite>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>تماس با من</h2>
+        <form action="https://formspree.io/f/parisa.piri.2025@gmail.com" method="POST">
+            <input type="text" name="name" placeholder="نام شما" required>
+            <input type="email" name="email" placeholder="ایمیل شما" required>
+            <textarea name="message" placeholder="پیام شما..." rows="5" required></textarea>
+            <button type="submit">ارسال پیام</button>
+        </form>
+        <div class="social">
+            <a href="https://t.me/ParisaPiri1998" target="_blank"><i class="fab fa-telegram"></i> پیام در تلگرام</a>
+        </div>
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <p>09305946552</p>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <p>parisa.piri.2025@gmail.com</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 1404 - پریسا پیری | تمام حقوق محفوظ است. | مشاور حقوقی و خدمات قضایی</p>
+    </footer>
+</body>
+</html>
